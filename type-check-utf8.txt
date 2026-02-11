@@ -1,0 +1,8 @@
+﻿
+> complainthub@0.1.0 type-check
+> tsc --noEmit
+
+src/app/complaint-detail/[id]/page.tsx(232,11): error TS2322: Type '{ id: string; name: string; type: string; url: string; size: string; }[]' is not assignable to type 'EvidenceFile[]'.
+  Type '{ id: string; name: string; type: string; url: string; size: string; }' is not assignable to type 'EvidenceFile'.
+    Types of property 'type' are incompatible.
+      Type 'string' is not assignable to type '"image" | "video" | "document"'.

@@ -1,26 +1,166 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+
+
+
+
+/* Theme tokens (Tailwind v4 way) */
+@theme {
+  /* Background */
+  --color-background: #FAFBFC;
+  --color-foreground: #1A202C;
+  --color-card: #FFFFFF;
+  --color-card-foreground: #1A202C;
+  --color-popover: #FFFFFF;
+  --color-popover-foreground: #1A202C;
+
+  /* Primary */
+  --color-primary: #2E7D32;
+  --color-primary-foreground: #FFFFFF;
+
+  /* Secondary */
+  --color-secondary: #455A64;
+  --color-secondary-foreground: #FFFFFF;
+
+  /* Accent */
+  --color-accent: #1976D2;
+  --color-accent-foreground: #FFFFFF;
+
+  /* Status */
+  --color-success: #2E7D32;
+  --color-success-foreground: #FFFFFF;
+  --color-warning: #F57C00;
+  --color-warning-foreground: #FFFFFF;
+  --color-error: #C62828;
+  --color-error-foreground: #FFFFFF;
+
+  /* Muted */
+  --color-muted: #90A4AE;
+  --color-muted-foreground: #263238;
+
+  /* Destructive */
+  --color-destructive: #C62828;
+  --color-destructive-foreground: #FFFFFF;
+
+  /* Border & input */
+  --color-border: #E2E8F0;
+  --color-input: #FFFFFF;
+  --color-ring: #1976D2;
+
+  /* Radius */
+  --radius: 0.75rem;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* Base styles */
+@layer base {
+  * {
+    @apply border-border;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Utilities */
+@layer utilities {
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 1; /* Changed from 0 to 1 for debugging */
+    transform: translateY(0); /* Removed initial transform */
+    transition: opacity .6s ease-out, transform .6s ease-out;
+  }
+
+  .reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .reveal:nth-child(1){transition-delay:0s;}
+  .reveal:nth-child(2){transition-delay:.1s;}
+  .reveal:nth-child(3){transition-delay:.15s;}
+  .reveal:nth-child(4){transition-delay:.2s;}
+  .reveal:nth-child(5){transition-delay:.25s;}
+  .reveal:nth-child(6){transition-delay:.3s;}
+
+  /* Animations */
+  @keyframes fadeInUp{
+    from{opacity:0;transform:translateY(20px);}
+    to{opacity:1;transform:translateY(0);}
+  }
+
+  @keyframes slideInRight{
+    from{opacity:0;transform:translateX(-20px);}
+    to{opacity:1;transform:translateX(0);}
+  }
+
+  @keyframes scaleIn{
+    from{opacity:0;transform:scale(.95);}
+    to{opacity:1;transform:scale(1);}
+  }
+
+  @keyframes rotate{
+    from{transform:rotate(0);}
+    to{transform:rotate(360deg);}
+  }
+
+  @keyframes marquee{
+    0%{transform:translateX(0);}
+    100%{transform:translateX(-50%);}
+  }
+
+  @keyframes pulse{
+    0%,100%{opacity:1;}
+    50%{opacity:.5;}
+  }
+
+  .animate-fade-in-up{animation:fadeInUp .6s ease-out forwards;}
+  .animate-slide-in-right{animation:slideInRight .5s ease-out forwards;}
+  .animate-scale-in{animation:scaleIn .4s ease-out forwards;}
+  .animate-spin-slow{animation:rotate 12s linear infinite;}
+  .animate-marquee{animation:marquee 20s linear infinite;}
+  .animate-pulse-slow{animation:pulse 2s cubic-bezier(.4,0,.6,1) infinite;}
+
+  /* Hover lift */
+  .hover-lift{
+    transition:transform .3s ease, box-shadow .3s ease;
+  }
+  .hover-lift:hover{
+    transform:translateY(-4px);
+    box-shadow:0 12px 24px -10px rgba(0,0,0,.15);
+  }
+
+  /* Glass */
+  .glass{
+    background:rgba(255,255,255,.8);
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+    border:1px solid rgba(255,255,255,.5);
+  }
+
+  .glass-dark{
+    background:rgba(0,0,0,.4);
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+    border:1px solid rgba(255,255,255,.1);
+  }
+
+  /* Hide scrollbar */
+  .no-scrollbar::-webkit-scrollbar{display:none;}
+  .no-scrollbar{-ms-overflow-style:none;scrollbar-width:none;}
+
+  /* Gradients */
+  .gradient-primary{
+    background:linear-gradient(135deg,var(--color-primary) 0%,var(--color-accent) 100%);
+  }
+
+  .gradient-muted{
+    background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(0,0,0,.05) 100%);
+  }
 }
